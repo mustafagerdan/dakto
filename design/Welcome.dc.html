@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; padding: 96px 28px 28px; display: flex; flex-direction: column; background: #f6f6f2; color: #1d2622; font-family: 'IBM Plex Sans', sans-serif">
+<div style="font-family: 'Courier Prime', monospace; font-size: 18px; font-weight: 700">Satır<span style="color: #c23a25">_</span></div>
+<h1 style="margin: 40px 0 0; font-family: 'Courier Prime', monospace; font-size: 30px; line-height: 1.25; font-weight: 700">A small typewriter. A page of your own.</h1>
+<p style="margin: 20px 0 0; font-size: 16px; line-height: 1.5; color: #5d6862">No account. Your letters stay on this device.</p>
+<a href="Main.dc.html" style="margin-top: auto; min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #1d2622; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600">Start writing</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

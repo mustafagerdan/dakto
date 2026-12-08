@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 980px; box-sizing: border-box; display: flex; flex-direction: column; background: #f6f6f2; color: #1d2622; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">Studio</h1>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="box-sizing: border-box; padding: 0 28px; display: flex; gap: 20px">
+<a href="Studio.dc.html" style="min-height: 44px; display: flex; align-items: center; text-decoration: none; color: #5d6862; font-size: 15px">Machine</a>
+<a href="Charms.dc.html" style="min-height: 44px; display: flex; align-items: center; text-decoration: none; color: #5d6862; font-size: 15px">Charms</a>
+<a href="Packs.dc.html" style="min-height: 44px; display: flex; align-items: center; border-bottom: 2px solid #1d2622; text-decoration: none; color: #1d2622; font-size: 15px">Collections</a>
+</div>
+<div style="box-sizing: border-box; padding: 8px 28px 0; display: flex; flex-direction: column">
+<sc-for list="{{packs}}" as="p" hint-placeholder-count="4">
+<article style="display: flex; flex-direction: column; gap: 8px; padding: 18px 0 6px; border-bottom: 1px solid #d9dcd5">
+<div style="display: flex; align-items: center; gap: 12px">
+<h2 style="margin: 0; flex: 1; font-size: 16px; font-weight: 600">{{p.name}}</h2>
+<div aria-hidden="true" style="display: flex; gap: 4px">
+<sc-for list="{{p.heads}}" as="h" hint-placeholder-count="5">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: {{h.c}}; border: 1px solid #b9beb6"></span>
+</sc-for>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5d6862">{{p.desc}}</p>
+<button onClick="{{p.toggle}}" aria-pressed="{{p.on}}" style="align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: transparent; color: #a02c1a; font-size: 15px; font-weight: 600">{{p.btn}}</button>
+</article>
+</sc-for>
+<label style="font-size: 15px; display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 12px">Hide bats and spiders<input type="checkbox" style="width: 20px; height: 20px; accent-color: #1d2622"></label>
+<label style="font-size: 15px; display: flex; align-items: center; justify-content: space-between; min-height: 48px">Night effects<input type="checkbox" defaultChecked="{{ true }}" style="width: 20px; height: 20px; accent-color: #1d2622"></label>
+</div>
+</div>
+<nav aria-label="Tabs" style="display: flex; padding: 0 8px 12px; border-top: 1px solid #d9dcd5">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+<a href="{{n.href}}" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: -1px; border-top: 2px solid {{n.ic}}; text-decoration: none; font-size: 13px; font-weight: {{n.fw}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = 'Studio';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const P = [
+['Crafts of the World','Type heads, rail ends and painted margins from Türkiye, Egypt, Ukraine, Kazakhstan, Mexico, China and South Korea.',['#2a7f9e','#e9eee8','#c23a25','#f0c95a','#1e5a3a']],
+['Winter','Snow on the paper, winter type heads and pine charms.',['#e9eee8','#c23a25','#1e5a3a','#c9dcff','#c9a45c']],
+['Halloween','Seven type heads, rail ends, cobwebs, bats and lightning.',['#f0a85a','#4b2a7a','#e9eee8','#30363a','#6cc79a']],
+['Day of the Dead','Marigold margins, paper banners and ornate type heads.',['#f0a85a','#ee8fb4','#8fc6d6','#f0c95a','#e9eee8']]
+];
+const on = s.on === undefined ? 0 : s.on;
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: n[0] === A ? '#1d2622' : '#5d6862', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+packs: P.map((p, i) => ({ name: p[0], desc: p[1], heads: p[2].map((c) => ({ c: c })), on: on === i ? 'true' : 'false', btn: on === i ? 'On your paper · remove' : 'Apply to paper', toggle: () => this.setState({ on: on === i ? -1 : i }) }))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1100px; box-sizing: border-box; display: flex; flex-direction: column; background: #f6f6f2; color: #1d2622; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1d2622"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">Share</h1>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="box-sizing: border-box; padding: 12px 28px 0; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<sc-if value="{{lamp}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; overflow: hidden; width: {{pw}}px; max-width: 100%; aspect-ratio: {{ratio}}; background: radial-gradient(circle at 20% 30%, rgba(20,18,14,.45) 0 .8px, transparent 1.2px) 0 0 / 67px 73px, radial-gradient(circle at 70% 60%, rgba(120,90,40,.35) 0 .7px, transparent 1.1px) 0 0 / 43px 59px, linear-gradient(180deg, #8e887b 0%, #7d776b 45%, #4a463f 66%, #403c36 100%)">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 62%; background: conic-gradient(from 285deg at 50% 100%, rgba(238,222,190,0) 0deg, rgba(238,222,190,.95) 16deg, rgba(238,222,190,.95) 134deg, rgba(238,222,190,0) 150deg, rgba(238,222,190,0) 360deg); -webkit-mask-image: radial-gradient(circle at 50% 100%, #000 45%, transparent 100%); mask-image: radial-gradient(circle at 50% 100%, #000 45%, transparent 100%)"></div>
+<div style="position: absolute; left: 12%; right: 10%; bottom: 47%; font-family: 'Courier Prime', monospace; font-size: 11px; font-weight: 700; line-height: 1.6; color: #2b2a28; text-align: {{align}}">
+<p style="margin: 0 0 10px">Dear Mom,</p>
+<p style="margin: 0 0 10px">Snow was drifting down this morning, and the kids waved from the window.</p>
+<p style="margin: 0">I have been meaning to write...</p>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 62%; height: 5px; background: #17181a; box-shadow: 0 3px 8px rgba(0,0,0,.45)"><div style="position: absolute; left: 50%; top: -6px; margin-left: -16px; width: 32px; height: 17px; border-radius: 4px; background: #2a2b2d; border-top: 2px solid #f3d9a0"></div></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 1px; color: rgba(0,0,0,.4); text-shadow: 0 1px 0 rgba(255,255,255,.14)">made with satır</div>
+</div>
+</sc-if>
+<sc-if value="{{plain}}" hint-placeholder-val="{{ false }}">
+<div style="width: {{pw}}px; max-width: 100%; aspect-ratio: {{ratio}}; box-sizing: border-box; padding: 32px 30px; background: radial-gradient(circle at 20% 30%, rgba(20,18,14,.45) 0 .8px, transparent 1.2px) 0 0 / 67px 73px, radial-gradient(circle at 70% 60%, rgba(120,90,40,.35) 0 .7px, transparent 1.1px) 0 0 / 43px 59px, #e2dccd; font-family: 'Courier Prime', monospace; font-size: 11px; font-weight: 700; line-height: 1.6; color: #2b2a28; text-align: {{align}}">
+<p style="margin: 0 0 10px">Dear Mom,</p>
+<p style="margin: 0 0 10px">Snow was drifting down this morning, and the kids waved from the window.</p>
+<p style="margin: 0">I have been meaning to write...</p>
+</div>
+</sc-if>
+<p style="margin: 0; font-family: 'Courier Prime', monospace; font-size: 14px; color: #5d6862">{{dims}}</p>
+</div>
+<div style="box-sizing: border-box; padding: 12px 28px 0; display: flex; flex-direction: column">
+<sc-for list="{{formats}}" as="f" hint-placeholder-count="7">
+<button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 46px; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; border-bottom: 1px solid #d9dcd5; background: transparent; color: #1d2622; font-size: 15px; text-align: left"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{f.bg}}"></span><span style="flex: 1">{{f.label}}</span><span style="font-family: 'Courier Prime', monospace; font-size: 13px; color: #5d6862">{{f.size}}</span></button>
+</sc-for>
+<label style="font-size: 15px; display: flex; align-items: center; justify-content: space-between; min-height: 48px">Center text<input type="checkbox" checked="{{center}}" onChange="{{toggleCenter}}" style="width: 20px; height: 20px; accent-color: #1d2622"></label>
+</div>
+<div style="margin-top: auto; box-sizing: border-box; padding: 12px 28px 28px">
+<button style="width: 100%; min-height: 50px; border: 0; border-radius: 8px; background: #1d2622; color: #ffffff; font-size: 16px; font-weight: 600">{{cta}}</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = '-';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const F = [
+['story','Instagram Story','1080 × 1920','9 / 16',270,'Download Story image'],
+['square','Square post','1080 × 1080','1 / 1',320,'Download image'],
+['page','Page image','1240 × 1754','1240 / 1754',300,'Download image'],
+['keepsake','Keepsake card','1600 × 1200','4 / 3',334,'Download keepsake'],
+['a4','Print: A4','210 × 297 mm','210 / 297',300,'Create PDF and print'],
+['letter','Print: US Letter','8.5 × 11 in','85 / 110',300,'Create PDF and print'],
+['a5','Print: A5','148 × 210 mm','148 / 210',280,'Create PDF and print']
+];
+const cur = s.fmt || 'story';
+const c = F.find((f) => f[0] === cur);
+const center = s.center !== false;
+const plain = cur === 'a4' || cur === 'letter' || cur === 'a5';
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: n[0] === A ? '#1d2622' : '#5d6862', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+formats: F.map((f) => ({ label: f[1], size: f[2], on: f[0] === cur ? 'true' : 'false', bg: f[0] === cur ? '#c23a25' : 'transparent', pick: () => this.setState({ fmt: f[0] }) })),
+ratio: c[3], pw: c[4], dims: c[1] + ' · ' + c[2], cta: c[5],
+ground: plain ? '#f4f5f0' : '#1d2622',
+pad: cur === 'story' ? '56px 14px' : '10px',
+align: center ? 'center' : 'left', center: center, lamp: !plain, plain: plain,
+toggleCenter: () => this.setState({ center: !center })
+};
+}
+}
+</script>
+</body>
+</html>

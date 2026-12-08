@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1760px; box-sizing: border-box; display: flex; flex-direction: column; background: #f6f6f2; color: #1d2622; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">Settings</h1>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="box-sizing: border-box; padding: 0 28px 24px; display: flex; flex-direction: column">
+<sc-for list="{{sections}}" as="sec" hint-placeholder-count="6">
+<h2 style="margin: 24px 0 4px; font-size: 13px; font-weight: 400; color: #5d6862">{{sec.title}}</h2>
+<sc-for list="{{sec.rows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 52px; border-bottom: 1px solid #d9dcd5">
+<span style="flex: 1 1 120px; font-size: 15px; padding: 8px 0">{{r.label}}</span>
+<sc-if value="{{r.isToggle}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{r.flip}}" role="switch" aria-checked="{{r.on}}" aria-label="{{r.label}}" style="width: 48px; height: 44px; border: 0; background: transparent; padding: 10px 0"><span style="display: block; width: 44px; height: 24px; border-radius: 12px; background: {{r.track}}; position: relative"><span style="position: absolute; top: 3px; left: {{r.knob}}px; width: 18px; height: 18px; border-radius: 50%; background: #ffffff"></span></span></button>
+</sc-if>
+<sc-if value="{{r.isSeg}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 16px">
+<sc-for list="{{r.segs}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid {{g.bg}}; background: transparent; color: #1d2622; font-size: 14px">{{g.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{r.isBtn}}" hint-placeholder-val="{{ false }}">
+<button style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #a02c1a; font-size: 15px">{{r.btn}}</button>
+</sc-if>
+</div>
+</sc-for>
+</sc-for>
+<h2 style="margin: 24px 0 4px; font-size: 13px; font-weight: 400; color: #5d6862">General</h2>
+<label style="font-size: 15px; display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid #d9dcd5">Language<select style="min-height: 44px; border: 0; background: transparent; color: #1d2622; font-size: 15px; font-family: inherit; text-align: right"><option>English</option><option>Türkçe</option><option>العربية</option><option>Deutsch</option><option>Español</option><option>Français</option><option>Italiano</option><option>Polski</option><option>Русский</option><option>Українська</option><option>Ελληνικά</option><option>日本語</option><option>한국어</option><option>简体中文</option><option>繁體中文</option><option>ไทย</option><option>Tiếng Việt</option><option>Bahasa Indonesia</option><option>Bahasa Melayu</option><option>Português</option><option>Nederlands</option></select></label>
+<label style="font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 52px; border-bottom: 1px solid #d9dcd5">Volume<input type="range" min="0" max="100" defaultValue="70" style="flex: 1; max-width: 180px; accent-color: #1d2622"></label>
+<a href="Trash.dc.html" style="min-height: 52px; display: flex; align-items: center; font-size: 15px; color: #1d2622">Recently deleted</a>
+</div>
+</div>
+<nav aria-label="Tabs" style="display: flex; padding: 0 8px 12px; border-top: 1px solid #d9dcd5">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+<a href="{{n.href}}" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: -1px; border-top: 2px solid {{n.ic}}; text-decoration: none; font-size: 13px; font-weight: {{n.fw}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1760}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = 'Settings';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const v = s.v || {};
+const get = (k, d) => (v[k] === undefined ? d : v[k]);
+const set = (k, x) => { const n = Object.assign({}, v); n[k] = x; this.setState({ v: n }); };
+const T = (k, label, d) => { const on = get(k, d); return { label: label, isToggle: true, isSeg: false, isBtn: false, on: on ? 'true' : 'false', track: on ? '#1d2622' : '#8d958f', knob: on ? 23 : 3, flip: () => set(k, !on) }; };
+const S = (k, label, opts) => { const cur = get(k, 0); return { label: label, isToggle: false, isSeg: true, isBtn: false, segs: opts.map((o, i) => ({ label: o, on: i === cur ? 'true' : 'false', bg: i === cur ? '#c23a25' : 'transparent', pick: () => set(k, i) })) }; };
+const B = (label, btn) => ({ label: label, isToggle: false, isSeg: false, isBtn: true, btn: btn });
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: n[0] === A ? '#1d2622' : '#5d6862', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+sections: [
+{ title: 'Writing', rows: [S('size', 'Type size', ['Small', 'Medium', 'Large']), S('margin', 'Margins', ['Wide', 'Narrow']), S('fix', 'Corrections', ['Crossed out', 'Erased']), T('auto', 'Autocorrect', false), T('punct', 'Bolder punctuation', true), T('first', 'Suggest a first line', true)] },
+{ title: 'Sound and feel', rows: [T('snd', 'Typing sounds', true), T('mute', 'Play in silent mode', false), T('hap', 'Haptics', true), B('No sound?', 'Check')] },
+{ title: 'Night writing', rows: [T('nightAll', 'Apply to Letters and Studio', true), T('press', 'Long-press the type head to open', true), S('light', 'Light', ['Bulb', 'Moon', 'Rose', 'Sage'])] },
+{ title: 'Your data · stored on this device, no account', rows: [B('Export backup', 'Export'), B('Restore from backup', 'Choose file')] },
+{ title: 'Home screen and privacy', rows: [B('Add to Home Screen', 'Add'), T('pin', 'Pin a letter', true), T('strike', 'Cross out pinned text', false), T('tab', 'Hide letter title in tab', true)] },
+{ title: 'Keyboard', rows: [T('tap', 'Tap type head to toggle keyboard', true), T('ext', 'External keyboard shortcuts', true), S('dir', 'Direction', ['Auto', 'LTR', 'RTL'])] }
+]
+};
+}
+}
+</script>
+</body>
+</html>

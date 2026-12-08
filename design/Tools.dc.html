@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Letter to Mom</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #f6f6f2; color: #1d2622; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1d2622"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">Letter to Mom</h1>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div aria-hidden="true" style="box-sizing: border-box; padding: 28px 28px 0; font-family: 'Courier Prime', monospace; font-size: 18px; line-height: 1.75; color: {{ink}}; opacity: {{inkOpacity}}">
+<p style="margin: 0 0 18px">Paterson, December 8</p>
+<p style="margin: 0 0 18px">Dear Mom,</p>
+<p style="margin: 0">I got to the warehouse early this morning.</p>
+</div>
+<section aria-label="Tools" style="margin-top: auto; box-sizing: border-box; padding: 10px 28px 24px; background: #ffffff; border-top: 1px solid #d9dcd5; border-radius: 16px 16px 0 0; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #d9dcd5; margin-bottom: 10px"></div>
+<h2 style="margin: 12px 0 2px; font-size: 13px; font-weight: 400; color: #5d6862">Ink</h2>
+<div style="display: flex; justify-content: space-between">
+<sc-for list="{{inks}}" as="i" hint-placeholder-count="4">
+<button onClick="{{i.pick}}" aria-pressed="{{i.on}}" style="min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid {{i.bd}}; background: transparent; color: #1d2622; font-size: 15px">{{i.label}}</button>
+</sc-for>
+</div>
+<label style="margin-top: 14px; font-size: 13px; color: #5d6862; display: flex; flex-direction: column; gap: 4px">Darkness<input type="range" min="40" max="100" value="{{dark}}" onChange="{{setDark}}" style="accent-color: #1d2622; min-height: 32px"></label>
+<label style="font-size: 15px; display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid #d9dcd5; margin-top: 8px">Keep corrections crossed out<input type="checkbox" defaultChecked="{{ true }}" style="width: 20px; height: 20px; accent-color: #1d2622"></label>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid #d9dcd5">
+<span style="font-size: 15px">Bookmark</span>
+<div style="display: flex">
+<sc-for list="{{flowers}}" as="f" hint-placeholder-count="6">
+<button aria-label="{{f.name}}" style="width: 40px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{f.c}}"></span></button>
+</sc-for>
+</div>
+</div>
+<label style="font-size: 15px; display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid #d9dcd5">Divider<select style="min-height: 44px; border: 0; background: transparent; color: #1d2622; font-size: 15px; font-family: inherit; text-align: right"><option>Family</option><option>Business ideas</option><option>Poems</option><option>Unfiled</option></select></label>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #d9dcd5; padding-top: 6px">
+<a href="Prompts.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; color: #1d2622">First line</a>
+<a href="Night.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; color: #1d2622">Night</a>
+<a href="Share.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #a02c1a">Share</a>
+</div>
+</section>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = '-';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const cur = s.ink || 'Fresh';
+const dark = s.dark || 90;
+const INK = { 'Fresh': '#1d2622', 'Seasoned': '#3a4540', 'Worn': '#56615b', 'Clean': '#0c100e' };
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: n[0] === A ? '#1d2622' : '#5d6862', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+ink: INK[cur], inkOpacity: (dark / 100) * 0.5, dark: dark,
+setDark: (e) => this.setState({ dark: Number(e.target.value) }),
+inks: Object.keys(INK).map((k) => ({ label: k, on: k === cur ? 'true' : 'false', bd: k === cur ? '#c23a25' : 'transparent', pick: () => this.setState({ ink: k }) })),
+flowers: [['Poppy','#e2604c'],['Daisy','#e0b53a'],['Lavender','#9a8fe0'],['Mint','#4fae80'],['Cornflower','#4a8fdc'],['Rose','#e0709c']].map((f) => ({ name: f[0], c: f[1] }))
+};
+}
+}
+</script>
+</body>
+</html>

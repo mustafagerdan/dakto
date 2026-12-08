@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1260px; box-sizing: border-box; display: flex; flex-direction: column; background: #f6f6f2; color: #1d2622; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">Studio</h1>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="box-sizing: border-box; padding: 0 28px; display: flex; gap: 20px">
+<a href="Studio.dc.html" style="min-height: 44px; display: flex; align-items: center; border-bottom: 2px solid #1d2622; text-decoration: none; color: #1d2622; font-size: 15px">Machine</a>
+<a href="Charms.dc.html" style="min-height: 44px; display: flex; align-items: center; text-decoration: none; color: #5d6862; font-size: 15px">Charms</a>
+<a href="Packs.dc.html" style="min-height: 44px; display: flex; align-items: center; text-decoration: none; color: #5d6862; font-size: 15px">Collections</a>
+</div>
+<div style="box-sizing: border-box; padding: 16px 28px 0; display: flex; flex-direction: column">
+<div style="position: relative; box-sizing: border-box; padding: 22px 22px 22px 40px; background: {{paper}}; border: 1px solid #d9dcd5; font-family: 'Courier Prime', monospace; font-size: 15px; line-height: 1.7; color: {{ribbon}}">
+<div aria-hidden="true" style="position: absolute; left: 12px; top: 14px; bottom: 14px; width: 16px; background-image: {{garden}}; background-size: 16px 26px"></div>
+<div style="font-size: 11px; letter-spacing: 3px; text-align: center; opacity: .6; margin-bottom: 12px">{{mark}}</div>
+<div data-picture-slot style="float: right; width: 60px; aspect-ratio: 3 / 4; margin: 0 0 6px 12px; background: rgba(0,0,0,.1); font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; display: flex; align-items: center; justify-content: center; color: #1d2622">Stamp</div>
+<p style="margin: 0 0 10px">Dear Mom,</p>
+<p style="margin: 0">I got to the warehouse early this morning. Snow was drifting down.</p>
+</div>
+<div aria-hidden="true" style="margin-top: 16px; height: 3px; background: {{rail}}; position: relative"><div style="position: absolute; left: 58%; top: -6px; width: 28px; height: 14px; border-radius: 3px; background: {{head}}"></div></div>
+<input type="text" aria-label="Embossed letterhead" placeholder="Letterhead" value="{{mark}}" onChange="{{setMark}}" maxlength="18" style="margin-top: 20px; min-height: 44px; box-sizing: border-box; padding: 0; border: 0; border-bottom: 1px solid #1d2622; border-radius: 0; background: transparent; color: #1d2622; font-family: 'Courier Prime', monospace; font-size: 16px">
+</div>
+<div style="box-sizing: border-box; padding: 8px 0 0 28px; display: flex; flex-direction: column">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="7">
+<h2 style="margin: 18px 0 0; font-size: 13px; font-weight: 400; color: #5d6862">{{g.title}}</h2>
+<div style="display: flex; gap: 18px; overflow-x: auto; padding-right: 28px">
+<sc-for list="{{g.opts}}" as="o" hint-placeholder-count="5">
+<button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex: none; min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: #1d2622; font-size: 15px; white-space: nowrap"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: {{o.c}}; outline: 2px solid {{o.bd}}; outline-offset: 2px"></span>{{o.label}}</button>
+</sc-for>
+</div>
+</sc-for>
+<h2 style="margin: 18px 0 0; font-size: 13px; font-weight: 400; color: #5d6862">Paper shape</h2>
+<div style="display: flex; gap: 24px; padding-bottom: 20px">
+<label style="font-size: 15px; display: flex; align-items: center; gap: 8px; min-height: 48px"><input type="radio" name="bicim" defaultChecked="{{ true }}" style="width: 18px; height: 18px; accent-color: #1d2622">Flat</label>
+<label style="font-size: 15px; display: flex; align-items: center; gap: 8px; min-height: 48px"><input type="radio" name="bicim" style="width: 18px; height: 18px; accent-color: #1d2622">Curved</label>
+</div>
+</div>
+</div>
+<nav aria-label="Tabs" style="display: flex; padding: 0 8px 12px; border-top: 1px solid #d9dcd5">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+<a href="{{n.href}}" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: -1px; border-top: 2px solid {{n.ic}}; text-decoration: none; font-size: 13px; font-weight: {{n.fw}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1260}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = 'Studio';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const G = [
+['paper','Paper',[['Classic white','#f4f5f0'],['Cream','#f3ead6'],['Grey linen','#dcdfda'],['Ice blue','#e1ebf2'],['Kraft','#d9c3a0'],['Blush','#f4dfe2']]],
+['ribbon','Ribbon',[['Black','#1d2622'],['Navy','#1f2f6b'],['Red','#a3281a'],['Forest','#1e5a3a'],['Violet','#4b2a7a'],['Sepia','#5c3b1e']]],
+['head','Type head',[['Enamel red','#c23a25'],['Brass','#c9a45c'],['Walnut','#6b4428'],['Ceramic','#e8ece6'],['Glass','#8fc6d6'],['Copper','#b5693f']]],
+['rail','Rail finish',[['Black','#1d2622'],['Brass','#c9a45c'],['Chrome','#aab2b6'],['Copper','#b5693f']]],
+['garden','Margin garden',[['None','transparent'],['Ivy','#3f8a5a'],['Wildflowers','#e2604c'],['Lavender','#9a8fe0'],['Daisies','#e0b53a']]],
+['sound','Key sound',[['Classic','#5d6862'],['Soft','#5d6862'],['Electric','#5d6862'],['Portable','#5d6862'],['Silent','#f6f6f2']]],
+['bell','End of line',[['Bell','#c9a45c'],['Click','#5d6862'],['None','#f6f6f2']]]
+];
+const sel = s.sel || {};
+const val = (id) => { const g = G.find((x) => x[0] === id); return g[2][sel[id] || 0][1]; };
+const gc = val('garden');
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: n[0] === A ? '#1d2622' : '#5d6862', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+groups: G.map((g) => ({ title: g[1], opts: g[2].map((o, i) => { const on = (sel[g[0]] || 0) === i; return { label: o[0], c: o[1], on: on ? 'true' : 'false', bd: on ? '#c23a25' : '#b9beb6', pick: () => { const n = Object.assign({}, sel); n[g[0]] = i; this.setState({ sel: n }); } }; }) })),
+paper: val('paper'), ribbon: val('ribbon'), head: val('head'), rail: val('rail'),
+garden: gc === 'transparent' ? 'none' : 'radial-gradient(circle at 8px 8px, ' + gc + ' 4px, transparent 5px), linear-gradient(90deg, transparent 7px, #3f8a5a 7px, #3f8a5a 9px, transparent 9px)',
+mark: s.mark === undefined ? 'M · G' : s.mark,
+setMark: (e) => this.setState({ mark: e.target.value })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1040px; box-sizing: border-box; display: flex; flex-direction: column; background: #f6f6f2; color: #1d2622; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">Letters</h1><a href="Prompts.dc.html" style="min-height: 44px; padding: 0 16px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #a02c1a">New</a>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="box-sizing: border-box; padding: 4px 28px 0">
+<input type="search" aria-label="Search" placeholder="Search" value="{{q}}" onChange="{{setQ}}" style="width: 100%; min-height: 44px; box-sizing: border-box; padding: 0; border: 0; border-bottom: 1px solid #1d2622; border-radius: 0; background: transparent; color: #1d2622; font-size: 16px; font-family: inherit">
+</div>
+<div style="box-sizing: border-box; padding: 0 28px; display: flex; flex-direction: column">
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 32px 0; font-size: 15px; color: #5d6862">No matching letters.</p>
+</sc-if>
+<sc-for list="{{months}}" as="m" hint-placeholder-count="3">
+<h2 style="margin: 28px 0 4px; font-size: 13px; font-weight: 400; color: #5d6862">{{m.name}} · {{m.n}}</h2>
+<sc-for list="{{m.notes}}" as="k" hint-placeholder-count="3">
+<a href="Main.dc.html" style="display: flex; align-items: baseline; gap: 12px; min-height: 44px; padding: 12px 0; border-bottom: 1px solid #d9dcd5; text-decoration: none; color: #1d2622">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Courier Prime', monospace; font-size: 16px; font-weight: 700">{{k.title}}</span><span style="font-family: 'Courier Prime', monospace; font-size: 14px; color: #5d6862">{{k.first}}</span></span>
+<span style="font-size: 13px; color: #5d6862">{{k.day}}</span>
+</a>
+</sc-for>
+</sc-for>
+<a href="Trash.dc.html" style="margin: 12px 0 20px; min-height: 44px; display: flex; align-items: center; font-size: 14px; color: #5d6862">Recently deleted</a>
+</div>
+</div>
+<nav aria-label="Tabs" style="display: flex; padding: 0 8px 12px; border-top: 1px solid #d9dcd5">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+<a href="{{n.href}}" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: -1px; border-top: 2px solid {{n.ic}}; text-decoration: none; font-size: 13px; font-weight: {{n.fw}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = 'Letters';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const D = [
+['December 2026', [['Dec 8','Letter to Mom','I got to the warehouse early.'],['Dec 5','Three rules for the warehouse','Every pallet is a promise.'],['Dec 2','Snow','Snow is falling and no one hurries.']]],
+['November 2026', [['Nov 28','Birthday note','Today is your day.'],['Nov 21','Note to a new client','First, thank you.'],['Nov 14','Sunday morning','Writing before the kids wake up.'],['Nov 3','Paterson','The city sleeps, the letters stay awake.']]],
+['October 2026', [['Oct 19','To Dad','There is something I want to tell you.'],['Oct 7','Note to self','Today I made myself a promise.']]]
+];
+const q = (s.q || '').toLowerCase();
+const months = D.map((m) => { const notes = m[1].filter((k) => !q || (k[1] + ' ' + k[2]).toLowerCase().indexOf(q) >= 0).map((k) => ({ day: k[0], title: k[1], first: k[2] })); return { name: m[0], n: notes.length, notes: notes }; }).filter((m) => m.n > 0);
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: n[0] === A ? '#1d2622' : '#5d6862', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+months: months, empty: months.length === 0, q: s.q || '',
+setQ: (e) => this.setState({ q: e.target.value })
+};
+}
+}
+</script>
+</body>
+</html>

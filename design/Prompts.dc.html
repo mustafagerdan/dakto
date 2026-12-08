@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New letter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #f6f6f2; color: #1d2622; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1d2622"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">New letter</h1>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="box-sizing: border-box; padding: 8px 28px 0; display: flex; flex-wrap: wrap; gap: 0 20px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid {{c.bg}}; background: transparent; color: #1d2622; font-size: 15px">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="box-sizing: border-box; padding: 12px 28px 0; display: flex; flex-direction: column">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="6">
+<button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 0; border: 0; border-bottom: 1px solid #d9dcd5; background: transparent; color: #1d2622; font-family: 'Courier Prime', monospace; font-size: 16px; line-height: 1.4; text-align: left"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: {{l.bd}}"></span>{{l.text}}</button>
+</sc-for>
+</div>
+<p style="margin: 20px 28px 0; font-size: 14px; line-height: 1.5; color: #5d6862">Prompt: Describe one small thing that surprised you this week to someone who never saw it.</p>
+<div style="margin-top: auto; box-sizing: border-box; padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #1d2622; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600">Start with this line</a>
+<a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: center; color: #1d2622; font-size: 15px">Blank page</a>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = '-';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const C = ['Letter', 'Journal', 'Thanks', 'Apology', 'Poem'];
+const L = {
+'Letter': ['I should have written this long ago.', 'I am writing this by the window.', 'Guess who crossed my mind the other day?', 'It has been a while, I know.', 'There is something I want to tell you.', 'First things first: all is well here.'],
+'Journal': ['Today did not go the way I expected.', 'The first thing I noticed this morning was the quiet.', 'I need to write this down before I forget.', 'Today I made myself a promise.', 'I was thinking on the drive home.', 'One moment from today stayed with me.'],
+'Thanks': ['I never thanked you properly.', 'I have not forgotten what you did that day.', 'You may not know how much you helped.', 'This note is a little late.', 'I am glad you were there.', 'You made things easier.'],
+'Apology': ['Let me say it up front: I was wrong.', 'I wish I could take back what I said.', 'This was harder to say to your face.', 'I am sorry I stayed silent.', 'I know I hurt you.', 'I owe you an explanation.'],
+'Poem': ['Snow is falling and no one hurries.', 'A warehouse, a lamp, and me.', 'The morning has not picked a color yet.', 'A long road, one line in my pocket.', 'The city sleeps, the letters stay awake.', 'One keystroke, then quiet.']
+};
+const cat = s.cat || 'Letter';
+const sel = s.sel === undefined ? 0 : s.sel;
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: n[0] === A ? '#1d2622' : '#5d6862', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+cats: C.map((k) => ({ label: k, on: k === cat ? 'true' : 'false', bg: k === cat ? '#c23a25' : 'transparent', pick: () => this.setState({ cat: k, sel: 0 }) })),
+lines: L[cat].map((t, i) => ({ text: t, on: i === sel ? 'true' : 'false', bd: i === sel ? '#c23a25' : 'transparent', pick: () => this.setState({ sel: i }) }))
+};
+}
+}
+</script>
+</body>
+</html>

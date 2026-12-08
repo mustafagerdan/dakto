@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Dakto">
+  <rect width="512" height="512" rx="112" fill="#1d1c1a"/>
+  <path d="M152 136h88a120 120 0 010 240h-88z" fill="none" stroke="#efe6d2" stroke-width="52" stroke-linejoin="round"/>
+  <rect x="352" y="312" width="56" height="64" rx="8" fill="#c23a25"/>
+</svg>

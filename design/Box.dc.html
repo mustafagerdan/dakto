@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Box</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1080px; box-sizing: border-box; display: flex; flex-direction: column; background: #f6f6f2; color: #1d2622; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">Box</h1>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="box-sizing: border-box; padding: 4px 28px 0; display: flex; flex-wrap: wrap; gap: 0 20px">
+<sc-for list="{{divs}}" as="d" hint-placeholder-count="5">
+<button onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid {{d.bg}}; background: transparent; color: #1d2622; font-size: 15px">{{d.label}} <span style="color: #5d6862">{{d.n}}</span></button>
+</sc-for>
+</div>
+<div style="box-sizing: border-box; padding: 8px 22px 0; display: flex">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="7">
+<button onClick="{{c.pick}}" aria-label="{{c.name}}" aria-pressed="{{c.on}}" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{c.c}}; outline: 2px solid {{c.ring}}; outline-offset: 3px"></span></button>
+</sc-for>
+</div>
+<div style="box-sizing: border-box; padding: 8px 28px 0; display: flex; flex-direction: column">
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 32px 0; font-size: 15px; color: #5d6862">No letters with this color behind this divider.</p>
+</sc-if>
+<sc-for list="{{letters}}" as="k" hint-placeholder-count="6">
+<a href="Main.dc.html" style="display: flex; align-items: baseline; gap: 12px; min-height: 44px; padding: 12px 0; border-bottom: 1px solid #d9dcd5; text-decoration: none; color: #1d2622">
+<span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: {{k.c}}"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Courier Prime', monospace; font-size: 16px; font-weight: 700">{{k.title}}</span><span style="font-family: 'Courier Prime', monospace; font-size: 14px; color: #5d6862">{{k.first}}</span></span>
+<span style="font-size: 13px; color: #5d6862">{{k.day}}</span>
+</a>
+</sc-for>
+<input type="text" aria-label="New divider name" placeholder="New divider" style="margin: 16px 0 24px; min-height: 44px; box-sizing: border-box; padding: 0; border: 0; border-bottom: 1px solid #1d2622; border-radius: 0; background: transparent; color: #1d2622; font-size: 16px; font-family: inherit">
+</div>
+</div>
+<nav aria-label="Tabs" style="display: flex; padding: 0 8px 12px; border-top: 1px solid #d9dcd5">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+<a href="{{n.href}}" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: -1px; border-top: 2px solid {{n.ic}}; text-decoration: none; font-size: 13px; font-weight: {{n.fw}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = 'Box';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const L = [['Family','#e2604c','Letter to Mom','I got to the warehouse early.','Dec 8'],['Business ideas','#4a8fdc','Three rules for the warehouse','Every pallet is a promise.','Dec 5'],['Poems','#9a8fe0','Snow','Snow is falling and no one hurries.','Dec 2'],['Family','#e0709c','Birthday note','Today is your day.','Nov 28'],['Business ideas','#4fae80','Note to a new client','First, thank you.','Nov 21'],['Unfiled','#e0b53a','Sunday morning','Writing before the kids wake up.','Nov 14'],['Poems','#9a8fe0','Paterson','The city sleeps, the letters stay awake.','Nov 3'],['Family','#e2604c','To Dad','There is something I want to tell you.','Oct 19'],['Unfiled','#4a8fdc','Note to self','Today I made myself a promise.','Oct 7']];
+const DV = ['All', 'Family', 'Business ideas', 'Poems', 'Unfiled'];
+const CL = [['All colors',''],['Poppy','#e2604c'],['Daisy','#e0b53a'],['Lavender','#9a8fe0'],['Mint','#4fae80'],['Cornflower','#4a8fdc'],['Rose','#e0709c']];
+const dv = s.dv || 'All';
+const col = s.col || '';
+const shown = L.filter((k) => (dv === 'All' || k[0] === dv) && (!col || k[1] === col));
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: n[0] === A ? '#1d2622' : '#5d6862', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+divs: DV.map((d) => ({ label: d, n: d === 'All' ? L.length : L.filter((k) => k[0] === d).length, on: d === dv ? 'true' : 'false', bg: d === dv ? '#1d2622' : 'transparent', pick: () => this.setState({ dv: d }) })),
+colors: CL.map((c) => ({ name: c[0], c: c[1] || 'conic-gradient(#e2604c, #e0b53a, #4fae80, #4a8fdc, #9a8fe0, #e0709c, #e2604c)', on: c[1] === col ? 'true' : 'false', ring: c[1] === col ? '#1d2622' : 'transparent', pick: () => this.setState({ col: c[1] }) })),
+letters: shown.map((k) => ({ c: k[1], title: k[2], first: k[3], day: k[4] })),
+empty: shown.length === 0
+};
+}
+}
+</script>
+</body>
+</html>

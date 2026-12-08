@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Letter to Mom</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: radial-gradient(circle at 20% 30%, rgba(20,18,14,.45) 0 1px, transparent 1.5px) 0 0 / 137px 149px, radial-gradient(circle at 70% 60%, rgba(20,18,14,.35) 0 .8px, transparent 1.3px) 0 0 / 89px 113px, radial-gradient(circle at 45% 85%, rgba(120,90,40,.35) 0 1.2px, transparent 1.8px) 0 0 / 211px 173px, linear-gradient(180deg, #8e887b 0%, #7d776b 45%, #4a463f 66%, #403c36 100%); color: #1d1c1a; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">Letter to Mom</h1><span style="font-family: 'Courier Prime', monospace; font-size: 14px; color: #1d1c1a">412 / 3,000</span><a href="Tools.dc.html" aria-label="Tools" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1d1c1a"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></a>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="position: relative; flex: 1; display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 470px; background: conic-gradient(from 285deg at 50% 100%, rgba(238,222,190,0) 0deg, rgba(238,222,190,.95) 16deg, rgba(238,222,190,.95) 134deg, rgba(238,222,190,0) 150deg, rgba(238,222,190,0) 360deg); -webkit-mask-image: radial-gradient(circle at 50% 100%, #000 45%, transparent 100%); mask-image: radial-gradient(circle at 50% 100%, #000 45%, transparent 100%)"></div>
+<div style="position: relative; height: 470px; box-sizing: border-box; padding: 0 26px 96px; display: flex; flex-direction: column; justify-content: flex-end; font-family: 'Courier Prime', monospace; font-size: 19px; line-height: 1.5; color: #2b2a28">
+<sc-for list="{{paras}}" as="p" hint-placeholder-count="4">
+<p aria-label="{{p.text}}" style="margin: 0 0 24px; display: flex; flex-wrap: wrap; column-gap: 0.62em">
+<sc-for list="{{p.words}}" as="w" hint-placeholder-count="6">
+<span aria-hidden="true" style="display: flex">
+<sc-for list="{{w.chars}}" as="c" hint-placeholder-count="5">
+<span style="opacity: {{c.o}}; font-weight: {{c.w}}; transform: translateY({{c.y}}px); filter: blur({{c.b}}px)">{{c.ch}}</span>
+</sc-for>
+</span>
+</sc-for>
+</p>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: relative; height: 12px; background: #17181a; box-shadow: 0 6px 14px rgba(0,0,0,.45)"><div style="position: absolute; left: 50%; top: -13px; margin-left: -36px; width: 72px; height: 38px; border-radius: 8px; background: #2a2b2d; border-top: 3px solid #f3d9a0; box-sizing: border-box; box-shadow: 0 4px 10px rgba(0,0,0,.5)"><div style="position: absolute; left: 12px; top: 13px; width: 8px; height: 8px; border-radius: 2px; background: #c23a25"></div></div></div>
+</div>
+</div>
+<nav aria-label="Tabs" style="display: flex; padding: 0 8px 12px; border-top: 1px solid rgba(255,255,255,.18)">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+<a href="{{n.href}}" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: -1px; border-top: 2px solid {{n.ic}}; text-decoration: none; font-size: 13px; font-weight: {{n.fw}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = 'Write';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const TEXT = ['Paterson, December 8', 'Dear Mom,', 'Snow was drifting down this morning, and the kids waved from the window.', 'I have been meaning to write to you for a long time...'];
+let i = 0;
+const rnd = (k) => { const x = Math.sin(k * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+const paras = TEXT.map((t) => ({ text: t, words: t.split(' ').map((w) => ({ chars: w.split('').map((ch) => { i += 1; const a = rnd(i), b = rnd(i + 0.5), c = rnd(i + 0.25); return { ch: ch, o: (0.6 + a * 0.4).toFixed(2), w: a < 0.22 ? 400 : 700, y: ((b - 0.5) * 1.6).toFixed(1), b: (c < 0.3 ? 0.5 : 0.15) }; }) })) }));
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: '#efe9dc', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+paras: paras
+};
+}
+}
+</script>
+</body>
+</html>

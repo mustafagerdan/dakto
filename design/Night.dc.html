@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Night writing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a02c1a}a:hover{color:#6e1c0f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #0b0f0d; color: #e9eee8; font-family: 'IBM Plex Sans', sans-serif">
+<header style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px 6px">
+<a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #e9eee8"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="margin: 0; padding-left: 12px; font-size: 16px; font-weight: 600; flex: 1; min-width: 0">Night writing</h1><span style="font-family: 'Courier Prime', monospace; font-size: 14px; color: #a9b5ad; padding-right: 12px">412 / 3,000</span>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column">
+<div style="position: relative; flex: 1">
+<div style="box-sizing: border-box; padding: 28px 28px 0; font-family: 'Courier Prime', monospace; font-size: 18px; line-height: 1.75; color: {{tint}}">
+<p style="margin: 0 0 18px">Paterson, December 8</p>
+<p style="margin: 0 0 18px">Dear Mom,</p>
+<p style="margin: 0 0 18px">I got to the warehouse early this morning. Snow was <s>falling</s> drifting down, and the kids waved from the window on their way to school.</p>
+<p style="margin: 0">I have been meaning to write to you for a long time<span style="display: inline-block; width: 9px; height: 19px; margin-left: 3px; background: #c23a25; vertical-align: -3px"></span></p>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: {{beam}}"></div>
+</div>
+<section aria-label="Lamp" style="box-sizing: border-box; padding: 8px 28px 28px; display: flex; flex-direction: column; gap: 6px">
+<label style="font-size: 13px; color: #a9b5ad; display: flex; flex-direction: column; gap: 2px">Warmth<input type="range" min="0" max="100" value="{{warm}}" onChange="{{setWarm}}" style="accent-color: #e9eee8; min-height: 32px"></label>
+<label style="font-size: 13px; color: #a9b5ad; display: flex; flex-direction: column; gap: 2px">Intensity<input type="range" min="30" max="100" value="{{power}}" onChange="{{setPower}}" style="accent-color: #e9eee8; min-height: 32px"></label>
+<label style="font-size: 13px; color: #a9b5ad; display: flex; flex-direction: column; gap: 2px">Beam<input type="range" min="20" max="70" value="{{width}}" onChange="{{setWidth}}" style="accent-color: #e9eee8; min-height: 32px"></label>
+<div style="display: flex; justify-content: space-between; margin-top: 6px">
+<sc-for list="{{lights}}" as="l" hint-placeholder-count="4">
+<button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0; border: 0; border-bottom: 2px solid {{l.bd}}; background: transparent; color: #e9eee8; font-size: 13px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{l.c}}"></span>{{l.label}}</button>
+</sc-for>
+</div>
+</section>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = '-';
+const NAV = [['Write','Main.dc.html'],['Letters','Home.dc.html'],['Box','Box.dc.html'],['Studio','Studio.dc.html'],['Settings','Settings.dc.html']];
+const s = this.state || {};
+const cur = s.light || 'Bulb';
+const power = s.power || 75, width = s.width || 42, warm = s.warm || 60;
+const L = { 'Bulb': '#ffe3b8', 'Moonlight': '#d6e4ff', 'Rose': '#ffd3dc', 'Sage': '#d9ecd3' };
+const dim = (1 - power / 100) * 0.5 + 0.45;
+return {
+nav: NAV.map((n) => ({ label: n[0], href: n[1], fw: n[0] === A ? 600 : 400, fg: n[0] === A ? '#1d2622' : '#5d6862', ic: n[0] === A ? '#c23a25' : 'transparent' })),
+power: power, width: width, warm: warm,
+setPower: (e) => this.setState({ power: Number(e.target.value) }),
+setWidth: (e) => this.setState({ width: Number(e.target.value) }),
+setWarm: (e) => this.setState({ warm: Number(e.target.value) }),
+tint: L[cur],
+beam: 'radial-gradient(ellipse at 55% 62%, rgba(11,15,13,0) 0%, rgba(11,15,13,0) ' + (width * 0.6) + '%, rgba(11,15,13,' + dim.toFixed(2) + ') ' + (width + 30) + '%)',
+lights: Object.keys(L).map((k) => ({ label: k, c: L[k], on: k === cur ? 'true' : 'false', bd: k === cur ? '#e9eee8' : 'transparent', pick: () => this.setState({ light: k }) }))
+};
+}
+}
+</script>
+</body>
+</html>
