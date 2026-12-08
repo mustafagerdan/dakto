@@ -13,8 +13,11 @@
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="icon" type="image/svg+xml" href="/dakto-logo.svg">
 <meta name="claude:search" content="Dakto is a mobile typewriter notes app that runs in the browser. You type short letters on textured, lamp-lit paper with uneven ink and key sounds, file them behind dividers, and export them as images sized for Instagram Stories or as print-ready pages. A minimal writing app in the style of a pocket typewriter.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/courier-prime-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/courier-prime-700-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/courier-prime-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/courier-prime-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/fonts/fonts.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <style>
 /* Plan: one flat ground, hairlines, one red accent; the writing stage alone is textured, lamp-lit paper. */
@@ -316,7 +319,7 @@ function vShare(){
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 async function renderCanvas(k){
   const F=FMT[k],W=F[2],H=F[3],plain=!!F[4],n=cur(),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  try{await Promise.all([document.fonts.load('700 40px "Courier Prime"'),document.fonts.load('400 40px "Courier Prime"'),document.fonts.load('600 40px "IBM Plex Sans"')])}catch(e){}
+  try{await Promise.all([document.fonts.load('700 40px "Courier Prime"','ağşİ'),document.fonts.load('400 40px "Courier Prime"','ağşİ'),document.fonts.load('600 40px "IBM Plex Sans"','ağşİ')])}catch(e){}
   g.fillStyle=PAPERS[S.paper][1];g.fillRect(0,0,W,H);
   const railY=Math.round(H*.63);
   if(plain){g.fillStyle='rgba(255,255,255,.28)';g.fillRect(0,0,W,H)}
@@ -445,6 +448,7 @@ window.addEventListener('resize',()=>{if(R.v==='write')place()});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{$('#app').style.height=visualViewport.height+'px';const s=$('#stage');if(s&&shrunk())s.classList.remove('kbpad');if(R.v==='write')setTimeout(place,30)});
 
 load();R.v=DB.welcomed?'write':'welcome';render();
+if(document.fonts&&document.fonts.load)['400','700'].forEach(w=>{document.fonts.load(w+' 19px "Courier Prime"','ağşİ').then(()=>{if(R.v==='write')place()}).catch(()=>{})});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(R.v==='write')place()});
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));

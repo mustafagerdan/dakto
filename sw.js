@@ -1,7 +1,8 @@
 // Offline support: the page itself is fetched fresh when online and served from cache when not;
 // fonts, jsPDF and icons are served from cache and refreshed in the background.
-const CACHE = 'dakto-v1';
+const CACHE = 'dakto-v2';
 const SHELL = ['/', '/manifest.webmanifest', '/dakto-logo.svg', '/icons/icon-192.png', '/icons/icon-512.png',
+  '/fonts/courier-prime-400-latin-ext.woff2', '/fonts/courier-prime-400-latin.woff2', '/fonts/courier-prime-700-latin-ext.woff2', '/fonts/courier-prime-700-latin.woff2', '/fonts/fonts.css', '/fonts/ibm-plex-sans-latin-ext.woff2', '/fonts/ibm-plex-sans-latin.woff2',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
 
 self.addEventListener('install', e => {

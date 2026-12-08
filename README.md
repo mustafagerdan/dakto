@@ -4,6 +4,9 @@ A mobile typewriter notes app that runs in the browser. Single file, no build st
 
 - `index.html` — the whole app (HTML, CSS, vanilla JS). Open it in a browser or host it as a static file.
 - `dakto-logo.svg` — the logo.
+- `fonts/` — Courier Prime and IBM Plex Sans (Latin and Latin Extended, so Turkish letters render in the same typeface), served from the site itself.
+- `manifest.webmanifest`, `sw.js`, `icons/` — home-screen install and offline use.
+- `Dockerfile`, `nginx.conf`, `fly.toml` — hosting at https://dakto.fly.dev (`fly deploy --ha=false`).
 - `design/` — the screen designs the app was built from (design-canvas source files, reference only).
 
 ## How it works
@@ -15,5 +18,4 @@ A mobile typewriter notes app that runs in the browser. Single file, no build st
 ## Not built yet
 - UI languages other than English
 - Custom charm requests (needs a backend)
-- Install to home screen (needs a manifest and service worker on its own domain)
 - 120 first lines (40 today)
