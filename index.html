@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dakto</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f6f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dakto">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/svg+xml" href="/dakto-logo.svg">
 <meta name="claude:search" content="Dakto is a mobile typewriter notes app that runs in the browser. You type short letters on textured, lamp-lit paper with uneven ink and key sounds, file them behind dividers, and export them as images sized for Instagram Stories or as print-ready pages. A minimal writing app in the style of a pocket typewriter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -438,6 +446,8 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{$('#app')
 
 load();R.v=DB.welcomed?'write':'welcome';render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(R.v==='write')place()});
+
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
